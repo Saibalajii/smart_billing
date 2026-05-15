@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Search Bill{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>Find Bill by Number</h3>
+    <p>Enter the bill number to review the estimate and apply a discount.</p>
+    <form method="GET" action="{{ url_for('search_bill') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Bill Number</label>
+                <input type="text" name="bill_number" value="{{ bill_number }}" placeholder="BILL-000001" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-end;">Search</button>
+        </div>
+    </form>
+    {% if error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+        <div class="alert alert-success" style="margin-top:20px;">{{ success }}</div>
+    {% endif %}
+</div>
+
+{% if bill %}
+<div class="card">
+    <h3>Bill Details</h3>
+    <p><strong>Bill Number:</strong> {{ bill['bill_number'] }}</p>
+    <p><strong>Customer:</strong> {{ bill['customer_name'] }}</p>
+    <p><strong>Original Total:</strong> Rs.{{ '{:.2f}'.format(bill['original_total'] or 0) }}</p>
+    <p><strong>Discount (%):</strong> {{ '{:.2f}'.format(bill['discount_percent'] or 0) }}%</p>
+    <p><strong>Discount Amount:</strong> Rs.{{ '{:.2f}'.format(bill['discount_amount'] or 0) }}</p>
+    <p><strong>Final Price:</strong> Rs.{{ '{:.2f}'.format(bill['final_amount'] or 0) }}</p>
+
+    <div class="table-wrap" style="margin-top:20px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in bill['items'] %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>Rs.{{ '{:.2f}'.format(item.price or 0) }}</td>
+                    <td>{{ item.qty }}</td>
+                    <td>Rs.{{ '{:.2f}'.format(item.subtotal or 0) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+        <h3>Apply Discount</h3>
+        <form method="POST" action="{{ url_for('apply_discount') }}">
+            <input type="hidden" name="bill_number" value="{{ bill['bill_number'] }}">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Discount (%)</label>
+                    <input type="number" name="discount_percent" step="0.01" min="0" max="100" value="{{ '{:.2f}'.format(bill['discount_percent'] or 0) }}" required>
+                </div>
+                <button type="submit" class="btn btn-success" style="align-self:flex-end;">Apply Discount</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Billing{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>Customer Billing</h3>
+    <p>Enter the shop code to load available products.</p>
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Shop Code</label>
+                <input type="text" name="shop_code" value="{{ shop_code }}" placeholder="Ex: RAJA001" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self:flex-end;">Load Products</button>
+        </div>
+    </form>
+</div>
+
+{% if products %}
+<div class="card">
+    <h3>Billing for {{ shop_name }}</h3>
+    <p>Follow the steps to choose a product, brand, and specification.</p>
+
+    <div class="selection-card">
+        <h4>Step 1: Select Product Type</h4>
+        <div id="categoryList" class="pill-group"></div>
+    </div>
+
+    <div class="selection-card">
+        <h4>Step 2: Select Brand</h4>
+        <div id="brandList" class="pill-group"></div>
+    </div>
+
+    <div class="selection-card">
+        <h4>Step 3: Select Specification</h4>
+        <div id="sizeList" class="pill-group"></div>
+    </div>
+
+    <div class="selection-summary">
+        <span id="selectedCategory">Category: None</span>
+        <span id="selectedBrand">Brand: None</span>
+        <span id="selectedSize">Size: None</span>
+    </div>
+
+    <div class="selection-card">
+        <h4>Step 4: Enter Quantity & Add to Cart</h4>
+        <div style="display: flex; gap: 12px; align-items: flex-end;">
+            <div class="form-group" style="flex: 0 0 120px;">
+                <label>Quantity</label>
+                <input type="number" id="quantityInput" min="1" value="1" class="qty-input">
+            </div>
+            <button type="button" id="addToCartBtn" class="btn btn-primary" style="margin-bottom: 6px;">+ Add to Cart</button>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('generate_bill') }}" id="billingForm">
+        <input type="hidden" name="shop_code" value="{{ shop_code }}">
+        <input type="hidden" name="shop_name" value="{{ shop_name }}">
+        
+        <div class="card" style="margin-top: 24px;">
+            <h3>Customer Name</h3>
+            <div class="form-group">
+                <input type="text" name="customer_name" placeholder="Customer Name" required id="customerName">
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Shopping Cart</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Brand</th>
+                            <th>Specification</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartItems">
+                        <tr id="emptyCart">
+                            <td colspan="7" style="text-align: center; padding: 20px;">No items in cart. Select and add products above.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 20px; text-align: right; font-size: 1.1rem; font-weight: 700;">
+                <span>Total: Rs.<span id="cartTotal">0.00</span></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success" style="margin-top:20px;">Generate Bill</button>
+    </form>
+</div>
+
+<script>
+    const products = {{ products|tojson }};
+    const categoryList = document.getElementById('categoryList');
+    const brandList = document.getElementById('brandList');
+    const sizeList = document.getElementById('sizeList');
+    const selectedCategory = document.getElementById('selectedCategory');
+    const selectedBrand = document.getElementById('selectedBrand');
+    const selectedSize = document.getElementById('selectedSize');
+    const quantityInput = document.getElementById('quantityInput');
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const cartItems = document.getElementById('cartItems');
+    const billingForm = document.getElementById('billingForm');
+
+    let currentCategory = null;
+    let currentBrand = null;
+    let currentSize = null;
+    let cart = [];
+
+    function uniqueValues(list, key) {
+        return [...new Set(list.map(item => item[key]).filter(Boolean))];
+    }
+
+    function createPill(text, active, disabled) {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'pill' + (active ? ' active' : '') + (disabled ? ' disabled' : '');
+        pill.textContent = text;
+        if (disabled) pill.disabled = true;
+        return pill;
+    }
+
+    function renderCategories() {
+        categoryList.innerHTML = '';
+        const categories = uniqueValues(products, 'category');
+        categories.forEach(category => {
+            const pill = createPill(category, category === currentCategory, false);
+            pill.addEventListener('click', () => {
+                currentCategory = category;
+                currentBrand = null;
+                currentSize = null;
+                selectedCategory.textContent = 'Category: ' + category;
+                selectedBrand.textContent = 'Brand: None';
+                selectedSize.textContent = 'Size: None';
+                quantityInput.disabled = true;
+                addToCartBtn.disabled = true;
+                renderCategories();
+                renderBrands();
+                renderSizes();
+            });
+            categoryList.appendChild(pill);
+        });
+    }
+
+    function renderBrands() {
+        brandList.innerHTML = '';
+        if (!currentCategory) {
+            brandList.appendChild(createPill('Choose a category first', false, true));
+            return;
+        }
+        const brands = uniqueValues(products.filter(p => p.category === currentCategory), 'brand');
+        brands.forEach(brand => {
+            const pill = createPill(brand, brand === currentBrand, false);
+            pill.addEventListener('click', () => {
+                currentBrand = brand;
+                currentSize = null;
+                selectedBrand.textContent = 'Brand: ' + brand;
+                selectedSize.textContent = 'Size: None';
+                quantityInput.disabled = true;
+                addToCartBtn.disabled = true;
+                renderBrands();
+                renderSizes();
+            });
+            brandList.appendChild(pill);
+        });
+    }
+
+    function renderSizes() {
+        sizeList.innerHTML = '';
+        if (!currentCategory || !currentBrand) {
+            sizeList.appendChild(createPill('Choose product type and brand first', false, true));
+            quantityInput.disabled = true;
+            addToCartBtn.disabled = true;
+            return;
+        }
+        const sizes = uniqueValues(products.filter(p => p.category === currentCategory && p.brand === currentBrand), 'size');
+        sizes.forEach(size => {
+            const pill = createPill(size, size === currentSize, false);
+            pill.addEventListener('click', () => {
+                currentSize = size;
+                selectedSize.textContent = 'Size: ' + size;
+                quantityInput.disabled = false;
+                addToCartBtn.disabled = false;
+                renderSizes();
+            });
+            sizeList.appendChild(pill);
+        });
+    }
+
+    function addToCart() {
+        if (!currentCategory || !currentBrand || !currentSize) {
+            alert('Please select Category, Brand, and Specification.');
+            return;
+        }
+        const qty = parseInt(quantityInput.value) || 1;
+        if (qty <= 0) {
+            alert('Please enter a valid quantity.');
+            return;
+        }
+
+        const product = products.find(p => 
+            p.category === currentCategory && p.brand === currentBrand && p.size === currentSize
+        );
+
+        if (!product) {
+            alert('Product not found.');
+            return;
+        }
+
+        cart.push({
+            ...product,
+            qty: qty,
+            subtotal: qty * product.price
+        });
+
+        renderCart();
+        quantityInput.value = '1';
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        renderCart();
+    }
+
+    function renderCart() {
+        if (cart.length === 0) {
+            cartItems.innerHTML = '<tr id="emptyCart"><td colspan="7" style="text-align: center; padding: 20px;">No items in cart. Select and add products above.</td></tr>';
+            document.getElementById('cartTotal').textContent = '0.00';
+            
+            const existingInputs = billingForm.querySelectorAll('input[name^="qty_"]');
+            existingInputs.forEach(input => input.remove());
+            return;
+        }
+
+        const emptyCart = document.getElementById('emptyCart');
+        if (emptyCart) emptyCart.remove();
+
+        cartItems.innerHTML = '';
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${item.brand}</td>
+                <td>${item.size}</td>
+                <td>Rs.${item.price.toFixed(2)}</td>
+                <td>${item.qty}</td>
+                <td>Rs.${item.subtotal.toFixed(2)}</td>
+                <td><button type="button" class="btn btn-danger" style="padding: 8px 12px; font-size: 0.85rem;" onclick="window.removeFromCartFn(${index})">Remove</button></td>
+            `;
+            cartItems.appendChild(row);
+            total += item.subtotal;
+        });
+
+        document.getElementById('cartTotal').textContent = total.toFixed(2);
+
+        const existingInputs = billingForm.querySelectorAll('input[name^="qty_"]');
+        existingInputs.forEach(input => input.remove());
+
+        cart.forEach((item) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = `qty_${item.id}`;
+            input.value = item.qty;
+            billingForm.appendChild(input);
+        });
+    }
+
+    window.removeFromCartFn = function(index) {
+        removeFromCart(index);
+    };
+
+    addToCartBtn.addEventListener('click', addToCart);
+
+    renderCategories();
+    renderBrands();
+    renderSizes();
+</script>
+{% endif %}
+{% endblock %}

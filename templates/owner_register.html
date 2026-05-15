@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Register Shop{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>🏪 Register Shop</h2>
+        <p class="auth-sub">Create your shop account</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Shop Name</label>
+                <input type="text" name="shop_name" placeholder="Ex: Raja Electricals" required>
+            </div>
+            <div class="form-group">
+                <label>Shop Code (unique)</label>
+                <input type="text" name="shop_code" placeholder="Ex: RAJA001" required>
+            </div>
+            <div class="form-group">
+                <label>Shop Address</label>
+                <input type="text" name="shop_address" placeholder="Shop address, city, state" required>
+            </div>
+            <div class="form-group">
+                <label>GST Number</label>
+                <input type="text" name="gst_number" placeholder="Enter GST number" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create a password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Register Shop →</button>
+        </form>
+
+        <div class="auth-link">
+            Already registered? <a href="{{ url_for('owner_login') }}">Login here</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

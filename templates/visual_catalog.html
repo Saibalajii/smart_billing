@@ -1,0 +1,426 @@
+{% extends "base.html" %}
+
+{% block title %}Product Catalog - Visual Store{% endblock %}
+
+{% block content %}
+<div class="visual-catalog-wrapper">
+    <!-- Visual Items Grid -->
+    <div class="visual-items-container">
+        <h1 class="catalog-title">⚡ Browse Our Products</h1>
+        <p class="catalog-subtitle">Click on any item to view the complete product range</p>
+        
+        <div class="items-grid">
+            <!-- Switch -->
+            <div class="item-card" onclick="filterByCategory('switches')">
+                <div class="item-visual switch-icon">
+                    <span>🔘</span>
+                </div>
+                <h3>Switches</h3>
+                <p>Wall switches & modular types</p>
+            </div>
+
+            <!-- Switch Plate -->
+            <div class="item-card" onclick="filterByCategory('switches')">
+                <div class="item-visual switchplate-icon">
+                    <span>📍</span>
+                </div>
+                <h3>Switch Plates</h3>
+                <p>Decorative cover plates</p>
+            </div>
+
+            <!-- Wires -->
+            <div class="item-card" onclick="filterByCategory('wires')">
+                <div class="item-visual wire-icon">
+                    <span>🔌</span>
+                </div>
+                <h3>Wires & Cables</h3>
+                <p>Copper & armoured cables</p>
+            </div>
+
+            <!-- Pipes -->
+            <div class="item-card" onclick="showCategory('pipes')">
+                <div class="item-visual pipe-icon">
+                    <span>⧫</span>
+                </div>
+                <h3>Pipes & Conduits</h3>
+                <p>PVC & metal conduit pipes</p>
+            </div>
+
+            <!-- Nails -->
+            <div class="item-card" onclick="showCategory('nails')">
+                <div class="item-visual nails-icon">
+                    <span>📌</span>
+                </div>
+                <h3>Nails & Screws</h3>
+                <p>Various sizes & types</p>
+            </div>
+
+            <!-- Ropes -->
+            <div class="item-card" onclick="showCategory('ropes')">
+                <div class="item-visual rope-icon">
+                    <span>🪢</span>
+                </div>
+                <h3>Ropes & Strings</h3>
+                <p>Electrical grade ropes</p>
+            </div>
+
+            <!-- Lights -->
+            <div class="item-card" onclick="filterByCategory('lighting')">
+                <div class="item-visual light-icon">
+                    <span>💡</span>
+                </div>
+                <h3>Lights & Bulbs</h3>
+                <p>LED & traditional bulbs</p>
+            </div>
+
+            <!-- Tubes -->
+            <div class="item-card" onclick="filterByCategory('lighting')">
+                <div class="item-visual tube-icon">
+                    <span>📟</span>
+                </div>
+                <h3>Tube Lights</h3>
+                <p>Fluorescent & LED tubes</p>
+            </div>
+
+            <!-- Hose -->
+            <div class="item-card" onclick="showCategory('hoses')">
+                <div class="item-visual hose-icon">
+                    <span>🔄</span>
+                </div>
+                <h3>Hoses & Ducts</h3>
+                <p>Flexible conduit hoses</p>
+            </div>
+
+            <!-- Metal Box -->
+            <div class="item-card" onclick="filterByCategory('panels')">
+                <div class="item-visual box-icon">
+                    <span>📦</span>
+                </div>
+                <h3>Metal Boxes</h3>
+                <p>Distribution & junction boxes</p>
+            </div>
+
+            <!-- MCCB -->
+            <div class="item-card" onclick="filterByCategory('panels')">
+                <div class="item-visual mccb-icon">
+                    <span>⚙️</span>
+                </div>
+                <h3>MCCB</h3>
+                <p>Molded Case Circuit Breaker</p>
+            </div>
+
+            <!-- RCCB -->
+            <div class="item-card" onclick="filterByCategory('panels')">
+                <div class="item-visual rccb-icon">
+                    <span>🛡️</span>
+                </div>
+                <h3>RCCB</h3>
+                <p>Residual Current Circuit Breaker</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Display Panel -->
+    <div class="product-display-panel" id="productPanel" style="display: none;">
+        <button class="close-btn" onclick="closePanel()">✕ Close</button>
+        <div class="panel-content" id="panelContent"></div>
+    </div>
+</div>
+
+<style>
+    .visual-catalog-wrapper {
+        min-height: calc(100vh - 82px);
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e8eef7 100%);
+    }
+
+    .visual-items-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .catalog-title {
+        text-align: center;
+        font-size: 2.8rem;
+        color: #111827;
+        margin-bottom: 12px;
+        font-weight: 800;
+    }
+
+    .catalog-subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        color: #6b7280;
+        margin-bottom: 50px;
+    }
+
+    .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .item-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .item-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+
+    .item-visual {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #f0f4f8 0%, #e8eef7 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .item-card:hover .item-visual {
+        background: linear-gradient(135deg, #ff9900 0%, #ff7700 100%);
+        transform: scale(1.1);
+        color: white;
+    }
+
+    .item-card h3 {
+        font-size: 0.95rem;
+        color: #111827;
+        margin: 0 0 6px 0;
+        font-weight: 700;
+    }
+
+    .item-card p {
+        font-size: 0.75rem;
+        color: #6b7280;
+        margin: 0;
+    }
+
+    .product-display-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .panel-content {
+        background: white;
+        border-radius: 20px;
+        max-width: 900px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 40px;
+        position: relative;
+    }
+
+    .close-btn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+        background: #ff9900;
+        color: white;
+        transform: scale(1.1);
+    }
+
+    .products-list-panel {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .product-item-panel {
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 12px;
+        border-left: 4px solid #ff9900;
+    }
+
+    .product-item-panel h4 {
+        margin: 0 0 8px 0;
+        color: #111827;
+        font-size: 1rem;
+    }
+
+    .product-item-panel p {
+        margin: 4px 0;
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+
+    .product-price {
+        font-size: 1.1rem;
+        color: #ff9900;
+        font-weight: 700;
+        margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .items-grid {
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 12px;
+        }
+
+        .panel-content {
+            padding: 20px;
+        }
+
+        .products-list-panel {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    const productData = {
+        switches: [
+            { name: "Lisha Switch - Single Pole", spec: "6A, 250V, White", price: "Rs. 45.00" },
+            { name: "Orbit Switch - Two Way", spec: "10A, 250V, Ivory", price: "Rs. 65.00" },
+            { name: "Panasonic Switch - Modular", spec: "16A, 250V, Black", price: "Rs. 85.00" },
+            { name: "Finolex Socket - Triple", spec: "5A, 250V, White", price: "Rs. 95.00" },
+            { name: "Senbaga Socket - USB", spec: "5A with 2 USB Ports", price: "Rs. 120.00" }
+        ],
+        wires: [
+            { name: "Finolex Wire - 1.5 Sq mm", spec: "100m Coil, Red", price: "Rs. 31.99" },
+            { name: "Lisha Wire - 2.5 Sq mm", spec: "100m Coil, Black", price: "Rs. 52.50" },
+            { name: "Orbit Cable - 4 Sq mm", spec: "50m Coil, Yellow/Green", price: "Rs. 89.99" },
+            { name: "Panasonic Flex Cable", spec: "1 Sq mm, 100m, White", price: "Rs. 24.99" },
+            { name: "Senbaga Armoured Cable", spec: "2.5 Sq mm, 50m", price: "Rs. 145.00" }
+        ],
+        lighting: [
+            { name: "LED Bulb - 9W Cool White", spec: "6500K, E27 Base", price: "Rs. 125.00" },
+            { name: "Ceiling Light Fitting", spec: "Metal Body, Batten", price: "Rs. 280.00" },
+            { name: "Indicator Light - Red", spec: "22mm, 230V AC", price: "Rs. 95.00" },
+            { name: "Down Light Fixture", spec: "8 inch, Aluminum, Dimmable", price: "Rs. 380.00" },
+            { name: "Tube Light - 20W LED", spec: "1.2m, 6500K", price: "Rs. 185.00" }
+        ],
+        panels: [
+            { name: "Distribution Board - 12 Way", spec: "63A Main Switch, IP43", price: "Rs. 1200.00" },
+            { name: "MCB Distribution - 18 Way", spec: "100A Main, Modular", price: "Rs. 1850.00" },
+            { name: "MCB Units - Single", spec: "6A-63A Range, DIN Rail", price: "Rs. 85.00" },
+            { name: "Earth Leakage Unit", spec: "30mA, 63A, Type AC", price: "Rs. 450.00" },
+            { name: "Metal Junction Box", spec: "Surface Mounted, Heavy Duty", price: "Rs. 320.00" }
+        ],
+        pipes: [
+            { name: "PVC Conduit Pipe - 3/4 inch", spec: "10m Length, Light Duty", price: "Rs. 120.00" },
+            { name: "Metal Conduit - 1 inch", spec: "6m Coil, Galvanized", price: "Rs. 185.00" },
+            { name: "Flexible Conduit", spec: "20mm Diameter, 50m Roll", price: "Rs. 280.00" }
+        ],
+        nails: [
+            { name: "GI Nails - Mixed Box", spec: "1 inch to 3 inch, 500g", price: "Rs. 85.00" },
+            { name: "Stainless Steel Screws", spec: "Assorted Box, 100 pcs", price: "Rs. 150.00" },
+            { name: "Wall Plugs Set", spec: "Nylon Plugs, 50 pcs", price: "Rs. 45.00" }
+        ],
+        ropes: [
+            { name: "Electrical Grade Rope", spec: "8mm Diameter, 50m", price: "Rs. 280.00" },
+            { name: "Cotton Rope", spec: "6mm Thick, 100m Roll", price: "Rs. 180.00" }
+        ],
+        hoses: [
+            { name: "Flexible Conduit Hose", spec: "16mm, 50m Roll", price: "Rs. 220.00" },
+            { name: "PVC Spiral Hose", spec: "19mm, 100m Coil", price: "Rs. 380.00" }
+        ]
+    };
+
+    function filterByCategory(category) {
+        const panel = document.getElementById('productPanel');
+        const content = document.getElementById('panelContent');
+        const products = productData[category] || [];
+        
+        let html = `<h2>${category.charAt(0).toUpperCase() + category.slice(1)} & Products</h2>
+                    <div class="products-list-panel">`;
+        
+        products.forEach(product => {
+            html += `
+                <div class="product-item-panel">
+                    <h4>${product.name}</h4>
+                    <p>${product.spec}</p>
+                    <p class="product-price">${product.price}</p>
+                </div>
+            `;
+        });
+        
+        html += '</div>';
+        content.innerHTML = html;
+        panel.style.display = 'flex';
+    }
+
+    function showCategory(category) {
+        const panel = document.getElementById('productPanel');
+        const content = document.getElementById('panelContent');
+        const products = productData[category] || [];
+        
+        if (products.length === 0) {
+            content.innerHTML = `<h2>${category.charAt(0).toUpperCase() + category.slice(1)}</h2>
+                                <p>Coming soon...</p>`;
+        } else {
+            let html = `<h2>${category.charAt(0).toUpperCase() + category.slice(1)}</h2>
+                        <div class="products-list-panel">`;
+            
+            products.forEach(product => {
+                html += `
+                    <div class="product-item-panel">
+                        <h4>${product.name}</h4>
+                        <p>${product.spec}</p>
+                        <p class="product-price">${product.price}</p>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+        }
+        
+        panel.style.display = 'flex';
+    }
+
+    function closePanel() {
+        document.getElementById('productPanel').style.display = 'none';
+    }
+
+    // Close panel when clicking outside
+    document.addEventListener('click', function(event) {
+        const panel = document.getElementById('productPanel');
+        if (event.target === panel) {
+            closePanel();
+        }
+    });
+</script>
+{% endblock %}

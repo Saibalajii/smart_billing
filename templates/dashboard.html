@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - {{ session['shop_name'] }}{% endblock %}
+
+{% block content %}
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-number">{{ products|length }}</div>
+        <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🗂️</div>
+        <div class="stat-number">{{ categories|length }}</div>
+        <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">🧾</div>
+        <div class="stat-number">{{ bills_count }}</div>
+        <div class="stat-label">Saved Bills</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Shop Details</h3>
+    <p><strong>Address:</strong> {{ shop_address or 'Not provided yet' }}</p>
+    <p><strong>GST Number:</strong> {{ gst_number or 'Not provided yet' }}</p>
+</div>
+
+<div class="card">
+    <h3>Search Bill by Number</h3>
+    <p>Enter a bill number to load the estimate and apply a discount.</p>
+    <form method="GET" action="{{ url_for('search_bill') }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Bill Number</label>
+                <input type="text" name="bill_number" placeholder="BILL-000001" required>
+            </div>
+            <button type="submit" class="btn btn-success" style="align-self:flex-end;">Search Bill</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h3>Add New Product</h3>
+    <p>Add one or more products and submit them together.</p>
+    <form method="POST" action="{{ url_for('add_product') }}" id="multiProductForm">
+        <div id="productRows">
+            <div class="product-row" style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; padding: 20px; background: #f8fafc; border-radius: 14px;">
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category" placeholder="Wire, Switch, Tool" required>
+                </div>
+                <div class="form-group">
+                    <label>Brand</label>
+                    <input type="text" name="brand" placeholder="Finolex, Havells" required>
+                </div>
+                <div class="form-group">
+                    <label>Size</label>
+                    <input type="text" name="size" placeholder="1.5 sq mm, 2x2" required>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" step="0.01" name="price" placeholder="Price" required>
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label>Product Name</label>
+                    <input type="text" name="product_name" placeholder="Product Name" required>
+                </div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <button type="button" class="btn btn-secondary" id="addRowBtn">+ Add Another Product</button>
+        </div>
+        <button type="submit" class="btn btn-primary">Add All Products</button>
+    </form>
+</div>
+
+<script>
+    const productRows = document.getElementById('productRows');
+    const addRowBtn = document.getElementById('addRowBtn');
+    let rowCount = 1;
+
+    function createProductRow(index) {
+        const row = document.createElement('div');
+        row.className = 'product-row';
+        row.style.cssText = 'display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; padding: 20px; background: #f8fafc; border-radius: 14px; position: relative;';
+        row.innerHTML = `
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" placeholder="Wire, Switch, Tool" required>
+            </div>
+            <div class="form-group">
+                <label>Brand</label>
+                <input type="text" name="brand" placeholder="Finolex, Havells" required>
+            </div>
+            <div class="form-group">
+                <label>Size</label>
+                <input type="text" name="size" placeholder="1.5 sq mm, 2x2" required>
+            </div>
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" step="0.01" name="price" placeholder="Price" required>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: flex-end;">
+                <div style="flex: 1;">
+                    <label>Product Name</label>
+                    <input type="text" name="product_name" placeholder="Product Name" required>
+                </div>
+                <button type="button" class="btn btn-danger removeRowBtn" style="margin-bottom: 0;">Remove</button>
+            </div>
+        `;
+        
+        row.querySelector('.removeRowBtn').addEventListener('click', () => {
+            row.remove();
+        });
+        
+        return row;
+    }
+
+    addRowBtn.addEventListener('click', () => {
+        const newRow = createProductRow(++rowCount);
+        productRows.appendChild(newRow);
+    });
+</script>
+
+<div class="card">
+    <h3>Product Catalog</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Size</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if products %}
+                    {% for p in products %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ p['category'] }}</td>
+                        <td>{{ p['brand'] }}</td>
+                        <td>{{ p['size'] }}</td>
+                        <td>{{ p['product_name'] }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_product', id=p['id']) }}" style="display:flex; gap:8px; align-items:center;">
+                                <input type="number" step="0.01" name="price" value="{{ '{:.2f}'.format(p['price']) }}" style="width:100px; padding:8px 10px; border-radius:10px; border:1px solid #d1d5db;">
+                                <button type="submit" class="btn btn-success" style="padding: 8px 12px;">Update</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('delete_product', id=p['id']) }}">
+                                <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7">No products found. Add your first product above.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% if recent_bills %}
+<div class="card">
+    <h3>Recent Bills</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Bill Number</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bill in recent_bills %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ bill['bill_number'] or 'N/A' }}</td>
+                    <td>{{ bill['customer_name'] }}</td>
+                    <td>Rs.{{ '{:.2f}'.format(bill['final_amount'] or 0) }}</td>
+                    <td>{{ bill['created_at'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

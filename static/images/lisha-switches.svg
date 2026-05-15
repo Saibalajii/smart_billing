@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Lisha Modular Switch</title>
+  <desc id="desc">Illustrated product card for Lisha modular switches.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfdff"/>
+      <stop offset="100%" stop-color="#dbe7f3"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefefe"/>
+      <stop offset="100%" stop-color="#e7edf5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect x="90" y="72" width="1020" height="555" rx="34" fill="#ffffff" opacity="0.88"/>
+  <text x="120" y="148" fill="#d64545" font-size="62" font-weight="700" font-family="Arial, sans-serif">Lisha</text>
+  <text x="121" y="192" fill="#73808f" font-size="24" letter-spacing="8" font-family="Arial, sans-serif">MODULAR SWITCHES</text>
+  <g transform="translate(145 250)">
+    <rect x="0" y="0" width="220" height="120" rx="22" fill="url(#panel)" stroke="#cad5e2"/>
+    <rect x="26" y="22" width="62" height="76" rx="10" fill="#fbfcfe" stroke="#8ea1b5"/>
+    <rect x="102" y="22" width="92" height="76" rx="10" fill="#101621"/>
+    <rect x="118" y="36" width="60" height="48" rx="7" fill="#2f3d4d"/>
+  </g>
+  <g transform="translate(440 250)">
+    <rect x="0" y="0" width="220" height="120" rx="22" fill="url(#panel)" stroke="#cad5e2"/>
+    <rect x="22" y="22" width="52" height="76" rx="10" fill="#e9eef5" stroke="#8ea1b5"/>
+    <rect x="84" y="22" width="52" height="76" rx="10" fill="#fafcfe" stroke="#8ea1b5"/>
+    <rect x="146" y="22" width="52" height="76" rx="10" fill="#d6dde7" stroke="#8ea1b5"/>
+  </g>
+  <g transform="translate(735 250)">
+    <rect x="0" y="0" width="220" height="120" rx="22" fill="url(#panel)" stroke="#cad5e2"/>
+    <rect x="28" y="22" width="164" height="76" rx="12" fill="#2f2a28"/>
+    <rect x="52" y="38" width="52" height="44" rx="6" fill="#47403d"/>
+    <rect x="116" y="38" width="52" height="44" rx="6" fill="#5a514c"/>
+  </g>
+  <g transform="translate(240 430)">
+    <rect x="0" y="0" width="720" height="116" rx="28" fill="#ffffff" stroke="#dbe3ec"/>
+    <text x="42" y="52" fill="#0f172a" font-size="36" font-weight="700" font-family="Arial, sans-serif">Lisha Modular Switch Range</text>
+    <text x="42" y="90" fill="#5f6f82" font-size="25" font-family="Arial, sans-serif">Premium modular plates and switches for electrical fittings</text>
+  </g>
+</svg>

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Billing Home{% endblock %}
+
+{% block content %}
+<div class="login-stage home-hero-stage">
+    <div class="login-background">
+        <div class="login-bubble bubble-switch">🔘<span>Switch</span></div>
+        <div class="login-bubble bubble-switchplate">📍<span>Plate</span></div>
+        <div class="login-bubble bubble-wire">🌀<span>Wire</span></div>
+        <div class="login-bubble bubble-pipe">➖<span>Pipe</span></div>
+        <div class="login-bubble bubble-light">💡<span>Light</span></div>
+        <div class="login-bubble bubble-tubes">📟<span>Tube</span></div>
+        <div class="login-bubble bubble-box">📦<span>Box</span></div>
+        <div class="login-bubble bubble-mccb">⚙️<span>MCCB</span></div>
+        <div class="login-bubble bubble-rccb">🛡️<span>RCCB</span></div>
+    </div>
+
+    <div class="auth-wrapper auth-card-front">
+        <div class="home-card hero-card">
+            <div class="logo">⚡</div>
+            <h1>Smart Billing</h1>
+            <p>Electrical & Hardware Shop Management System</p>
+            <div class="home-btn-group">
+                <a href="{{ url_for('owner_login') }}" class="home-btn home-btn-owner">🔐 Owner Login</a>
+                <a href="{{ url_for('customer') }}" class="home-btn home-btn-customer">🛒 Customer Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="featured-catalog">
+    <div class="catalog-intro">
+        <span class="section-tag">Featured Catalog</span>
+        <h2>Shop modern electrical essentials</h2>
+        <p>Discover top hardware products chosen for quality, style, and reliability.</p>
+    </div>
+
+    <div class="catalog-grid">
+        <article class="catalog-tile">
+            <div class="tile-image tile-image-switches" aria-label="Lisha Modular Switch product image"></div>
+            <div class="tile-info">
+                <span class="tile-category">Switches</span>
+                <h3>Lisha Modular Switch</h3>
+                <p>Premium 16A switch with smooth operation and sleek finish.</p>
+                <div class="tile-meta">
+                    <span class="tile-price">Rs. 85.00</span>
+                    <a href="{{ url_for('product_list') }}" class="tile-link">View</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="catalog-tile">
+            <div class="tile-image tile-image-wires" aria-label="Finolex 1.5 Sq mm Wire product image"></div>
+            <div class="tile-info">
+                <span class="tile-category">Wires</span>
+                <h3>Finolex 1.5 Sq mm Wire</h3>
+                <p>Durable copper wire designed for safe domestic wiring.</p>
+                <div class="tile-meta">
+                    <span class="tile-price">Rs. 1,900.00</span>
+                    <a href="{{ url_for('product_list') }}" class="tile-link">View</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="catalog-tile">
+            <div class="tile-image tile-image-lighting" aria-label="Orbit LED Tube Light product image"></div>
+            <div class="tile-info">
+                <span class="tile-category">Lighting</span>
+                <h3>Orbit LED Tube Light</h3>
+                <p>Energy efficient lighting with crisp white illumination.</p>
+                <div class="tile-meta">
+                    <span class="tile-price">Rs. 215.00</span>
+                    <a href="{{ url_for('product_list') }}" class="tile-link">View</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="catalog-tile">
+            <div class="tile-image tile-image-panels" aria-label="Panasonic MCCB Panel product image"></div>
+            <div class="tile-info">
+                <span class="tile-category">Panels</span>
+                <h3>Panasonic MCCB Panel</h3>
+                <p>Compact distribution panel for efficient circuit management.</p>
+                <div class="tile-meta">
+                    <span class="tile-price">Rs. 1,350.00</span>
+                    <a href="{{ url_for('product_list') }}" class="tile-link">View</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}

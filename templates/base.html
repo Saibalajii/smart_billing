@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Billing{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <h2><a href="{{ url_for('home') }}">⚡ <span>Smart</span> Billing</a></h2>
+        <div class="nav-links">
+            {% if session.get('shop_code') %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-dark">Logout</a>
+            {% else %}
+                <a href="{{ url_for('owner_login') }}">Owner Login</a>
+                <a href="{{ url_for('customer') }}" class="btn btn-dark">Customer Login</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

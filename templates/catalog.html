@@ -1,0 +1,566 @@
+{% extends "base.html" %}
+
+{% block title %}Product Catalog - Smart Billing{% endblock %}
+
+{% block content %}
+<div class="catalog-container">
+    <div class="catalog-header">
+        <h1>⚡ Product Catalog</h1>
+        <p>Electrical & Hardware Shop - Premium Quality Products</p>
+        <div class="catalog-filters">
+            <button class="filter-btn active" onclick="filterCategory('all')">All</button>
+            <button class="filter-btn" onclick="filterCategory('switches')">Switches</button>
+            <button class="filter-btn" onclick="filterCategory('wires')">Wires & Cables</button>
+            <button class="filter-btn" onclick="filterCategory('panels')">Panels & Boards</button>
+            <button class="filter-btn" onclick="filterCategory('tools')">Tools</button>
+            <button class="filter-btn" onclick="filterCategory('lighting')">Lighting</button>
+        </div>
+    </div>
+
+    <div class="products-grid">
+        <!-- SWITCHES SECTION -->
+        <div class="category-section" data-category="switches">
+            <h2 class="category-title">🔘 Switches & Sockets</h2>
+            
+            <div class="product-card" data-category="switches">
+                <div class="product-image">
+                    <div class="image-placeholder">🔘</div>
+                </div>
+                <div class="product-info">
+                    <h3>Lisha Switch - Single Pole</h3>
+                    <p class="brand">Brand: Lisha</p>
+                    <p class="spec">6A, 250V, White Finish</p>
+                    <p class="description">Premium quality single pole switch with smooth operation</p>
+                    <p class="price">Rs. 45.00</p>
+                    <p class="category-label">Switches</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="switches">
+                <div class="product-image">
+                    <div class="image-placeholder">🔘</div>
+                </div>
+                <div class="product-info">
+                    <h3>Orbit Switch - Two Way</h3>
+                    <p class="brand">Brand: Orbit</p>
+                    <p class="spec">10A, 250V, Two Way, Ivory Color</p>
+                    <p class="description">Durable two-way switch for elegant home interiors</p>
+                    <p class="price">Rs. 65.00</p>
+                    <p class="category-label">Switches</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="switches">
+                <div class="product-image">
+                    <div class="image-placeholder">🔘</div>
+                </div>
+                <div class="product-info">
+                    <h3>Panasonic Switch - Modular</h3>
+                    <p class="brand">Brand: Panasonic</p>
+                    <p class="spec">16A, 250V, Modular Type, Black</p>
+                    <p class="description">Advanced modular switch with superior finish</p>
+                    <p class="price">Rs. 85.00</p>
+                    <p class="category-label">Switches</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="switches">
+                <div class="product-image">
+                    <div class="image-placeholder">🔌</div>
+                </div>
+                <div class="product-info">
+                    <h3>Finolex Socket - Triple</h3>
+                    <p class="brand">Brand: Finolex</p>
+                    <p class="spec">5A, 250V, Triple Outlet, White</p>
+                    <p class="description">Heavy-duty triple socket for maximum connectivity</p>
+                    <p class="price">Rs. 95.00</p>
+                    <p class="category-label">Switches</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="switches">
+                <div class="product-image">
+                    <div class="image-placeholder">🔌</div>
+                </div>
+                <div class="product-info">
+                    <h3>Senbaga Socket - USB Outlets</h3>
+                    <p class="brand">Brand: Senbaga</p>
+                    <p class="spec">5A with 2 USB Ports, White Finish</p>
+                    <p class="description">Smart socket with built-in USB charging ports</p>
+                    <p class="price">Rs. 120.00</p>
+                    <p class="category-label">Switches</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIRES & CABLES SECTION -->
+        <div class="category-section" data-category="wires">
+            <h2 class="category-title">🔌 Wires & Cables</h2>
+            
+            <div class="product-card" data-category="wires">
+                <div class="product-image">
+                    <div class="image-placeholder">🔌</div>
+                </div>
+                <div class="product-info">
+                    <h3>Finolex Wire - 1.5 Sq mm</h3>
+                    <p class="brand">Brand: Finolex</p>
+                    <p class="spec">1.5 Sq mm, 100m Coil, Red</p>
+                    <p class="description">Standard copper wire for domestic wiring</p>
+                    <p class="price">Rs. 31.99</p>
+                    <p class="category-label">Wires & Cables</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="wires">
+                <div class="product-image">
+                    <div class="image-placeholder">🔌</div>
+                </div>
+                <div class="product-info">
+                    <h3>Lisha Wire - 2.5 Sq mm</h3>
+                    <p class="brand">Brand: Lisha</p>
+                    <p class="spec">2.5 Sq mm, 100m Coil, Black</p>
+                    <p class="description">Heavy gauge wire for main supply lines</p>
+                    <p class="price">Rs. 52.50</p>
+                    <p class="category-label">Wires & Cables</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="wires">
+                <div class="product-image">
+                    <div class="image-placeholder">⚡</div>
+                </div>
+                <div class="product-info">
+                    <h3>Orbit Cable - 4 Sq mm</h3>
+                    <p class="brand">Brand: Orbit</p>
+                    <p class="spec">4 Sq mm, 50m Coil, Yellow/Green Earth</p>
+                    <p class="description">Extra heavy duty cable for industrial use</p>
+                    <p class="price">Rs. 89.99</p>
+                    <p class="category-label">Wires & Cables</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="wires">
+                <div class="product-image">
+                    <div class="image-placeholder">🔌</div>
+                </div>
+                <div class="product-info">
+                    <h3>Panasonic Flex Cable - 1 Sq mm</h3>
+                    <p class="brand">Brand: Panasonic</p>
+                    <p class="spec">1 Sq mm, 100m Coil, White</p>
+                    <p class="description">Flexible cable for light circuits</p>
+                    <p class="price">Rs. 24.99</p>
+                    <p class="category-label">Wires & Cables</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="wires">
+                <div class="product-image">
+                    <div class="image-placeholder">⚡</div>
+                </div>
+                <div class="product-info">
+                    <h3>Senbaga Armoured Cable</h3>
+                    <p class="brand">Brand: Senbaga</p>
+                    <p class="spec">2.5 Sq mm, 50m Coil, Armoured</p>
+                    <p class="description">Protected armoured cable for underground installation</p>
+                    <p class="price">Rs. 145.00</p>
+                    <p class="category-label">Wires & Cables</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANELS & BOARDS SECTION -->
+        <div class="category-section" data-category="panels">
+            <h2 class="category-title">📋 Distribution Panels & Boards</h2>
+            
+            <div class="product-card" data-category="panels">
+                <div class="product-image">
+                    <div class="image-placeholder">📦</div>
+                </div>
+                <div class="product-info">
+                    <h3>Lisha Distribution Board - 12 Way</h3>
+                    <p class="brand">Brand: Lisha</p>
+                    <p class="spec">12 Way, 63A Main Switch, IP43</p>
+                    <p class="description">Professional grade distribution board for homes</p>
+                    <p class="price">Rs. 1200.00</p>
+                    <p class="category-label">Panels & Boards</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="panels">
+                <div class="product-image">
+                    <div class="image-placeholder">📦</div>
+                </div>
+                <div class="product-info">
+                    <h3>Orbit MCB Distribution - 18 Way</h3>
+                    <p class="brand">Brand: Orbit</p>
+                    <p class="spec">18 Way, 100A Main, Modular Design</p>
+                    <p class="description">Advanced distribution system for large spaces</p>
+                    <p class="price">Rs. 1850.00</p>
+                    <p class="category-label">Panels & Boards</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="panels">
+                <div class="product-image">
+                    <div class="image-placeholder">📦</div>
+                </div>
+                <div class="product-info">
+                    <h3>Panasonic MCB Units - Single</h3>
+                    <p class="brand">Brand: Panasonic</p>
+                    <p class="spec">Single Unit, 6A-63A Range, DIN Rail</p>
+                    <p class="description">Individual circuit breaker modules</p>
+                    <p class="price">Rs. 85.00</p>
+                    <p class="category-label">Panels & Boards</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="panels">
+                <div class="product-image">
+                    <div class="image-placeholder">📦</div>
+                </div>
+                <div class="product-info">
+                    <h3>Finolex Earth Leakage Unit</h3>
+                    <p class="brand">Brand: Finolex</p>
+                    <p class="spec">30mA, 63A, Type AC</p>
+                    <p class="description">Safety device for earth fault protection</p>
+                    <p class="price">Rs. 450.00</p>
+                    <p class="category-label">Panels & Boards</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOLS SECTION -->
+        <div class="category-section" data-category="tools">
+            <h2 class="category-title">🔧 Tools & Accessories</h2>
+            
+            <div class="product-card" data-category="tools">
+                <div class="product-image">
+                    <div class="image-placeholder">🔧</div>
+                </div>
+                <div class="product-info">
+                    <h3>Wire Stripper & Cutter</h3>
+                    <p class="brand">Professional Grade</p>
+                    <p class="spec">0.8 - 2.0mm, Ergonomic Handle</p>
+                    <p class="description">Essential tool for wire stripping and cutting</p>
+                    <p class="price">Rs. 150.00</p>
+                    <p class="category-label">Tools</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tools">
+                <div class="product-image">
+                    <div class="image-placeholder">🔨</div>
+                </div>
+                <div class="product-info">
+                    <h3>Screwdriver Set - 6 Piece</h3>
+                    <p class="brand">Professional Grade</p>
+                    <p class="spec">Philips & Flat Head Assortment</p>
+                    <p class="description">Complete set for electrical installations</p>
+                    <p class="price">Rs. 180.00</p>
+                    <p class="category-label">Tools</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tools">
+                <div class="product-image">
+                    <div class="image-placeholder">⚡</div>
+                </div>
+                <div class="product-info">
+                    <h3>Digital Multimeter</h3>
+                    <p class="brand">Professional Grade</p>
+                    <p class="spec">AC/DC Voltage, Resistance, Continuity</p>
+                    <p class="description">Testing and troubleshooting device</p>
+                    <p class="price">Rs. 380.00</p>
+                    <p class="category-label">Tools</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tools">
+                <div class="product-image">
+                    <div class="image-placeholder">🪛</div>
+                </div>
+                <div class="product-info">
+                    <h3>Terminal Connectors - Box</h3>
+                    <p class="brand">Various Sizes</p>
+                    <p class="spec">Assorted Terminal Crimps 50 PCS</p>
+                    <p class="description">Wire connection and termination kit</p>
+                    <p class="price">Rs. 220.00</p>
+                    <p class="category-label">Tools</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="tools">
+                <div class="product-image">
+                    <div class="image-placeholder">🧤</div>
+                </div>
+                <div class="product-info">
+                    <h3>Electrical Tape - 10 Rolls</h3>
+                    <p class="brand">Standard Grade</p>
+                    <p class="spec">19mm x 10m, Waterproof</p>
+                    <p class="description">Essential insulation tape for wiring</p>
+                    <p class="price">Rs. 75.00</p>
+                    <p class="category-label">Tools</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIGHTING SECTION -->
+        <div class="category-section" data-category="lighting">
+            <h2 class="category-title">💡 Lighting & Fixtures</h2>
+            
+            <div class="product-card" data-category="lighting">
+                <div class="product-image">
+                    <div class="image-placeholder">💡</div>
+                </div>
+                <div class="product-info">
+                    <h3>LED Bulb - 9W Cool White</h3>
+                    <p class="brand">Panasonic</p>
+                    <p class="spec">9W, 6500K, E27 Base</p>
+                    <p class="description">Energy-efficient LED lighting solution</p>
+                    <p class="price">Rs. 125.00</p>
+                    <p class="category-label">Lighting</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lighting">
+                <div class="product-image">
+                    <div class="image-placeholder">💡</div>
+                </div>
+                <div class="product-info">
+                    <h3>Ceiling Light Fitting</h3>
+                    <p class="brand">Lisha</p>
+                    <p class="spec">Metal Body, Batten Fitting</p>
+                    <p class="description">Durable ceiling light fixture for rooms</p>
+                    <p class="price">Rs. 280.00</p>
+                    <p class="category-label">Lighting</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lighting">
+                <div class="product-image">
+                    <div class="image-placeholder">🚨</div>
+                </div>
+                <div class="product-info">
+                    <h3>Indicator Light - Red</h3>
+                    <p class="brand">Orbit</p>
+                    <p class="spec">22mm, 230V AC, Red LED</p>
+                    <p class="description">Panel indicator light for status display</p>
+                    <p class="price">Rs. 95.00</p>
+                    <p class="category-label">Lighting</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lighting">
+                <div class="product-image">
+                    <div class="image-placeholder">💡</div>
+                </div>
+                <div class="product-info">
+                    <h3>Down Light Fixture - Round</h3>
+                    <p class="brand">Panasonic</p>
+                    <p class="spec">8 inch, Aluminum Body, Dimmable</p>
+                    <p class="description">Premium down lighting for false ceilings</p>
+                    <p class="price">Rs. 380.00</p>
+                    <p class="category-label">Lighting</p>
+                </div>
+            </div>
+
+            <div class="product-card" data-category="lighting">
+                <div class="product-image">
+                    <div class="image-placeholder">💡</div>
+                </div>
+                <div class="product-info">
+                    <h3>Tube Light - 20W LED</h3>
+                    <p class="brand">Senbaga</p>
+                    <p class="spec">20W, 1.2m, 6500K Cool White</p>
+                    <p class="description">Fluorescent replacement LED tubes</p>
+                    <p class="price">Rs. 185.00</p>
+                    <p class="category-label">Lighting</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .catalog-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .catalog-header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 30px 20px;
+        background: linear-gradient(135deg, #f97316 0%, #ff9933 100%);
+        border-radius: 20px;
+        color: white;
+    }
+
+    .catalog-header h1 {
+        font-size: 2.5rem;
+        margin: 0 0 10px 0;
+        font-weight: 800;
+    }
+
+    .catalog-header p {
+        font-size: 1.1rem;
+        margin: 0 0 25px 0;
+        opacity: 0.95;
+    }
+
+    .catalog-filters {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 10px 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: white;
+        color: #f97316;
+        border-color: white;
+    }
+
+    .category-title {
+        font-size: 1.8rem;
+        color: #111827;
+        margin: 35px 0 25px 0;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #f97316;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+    .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-image {
+        height: 180px;
+        background: linear-gradient(135deg, #f0f4f8 0%, #e8eef7 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    .image-placeholder {
+        font-size: 3.5rem;
+    }
+
+    .product-info {
+        padding: 16px;
+    }
+
+    .product-info h3 {
+        font-size: 1rem;
+        color: #111827;
+        margin: 0 0 8px 0;
+        font-weight: 700;
+    }
+
+    .brand {
+        font-size: 0.85rem;
+        color: #f97316;
+        font-weight: 600;
+        margin: 4px 0;
+    }
+
+    .spec {
+        font-size: 0.82rem;
+        color: #6b7280;
+        margin: 2px 0;
+    }
+
+    .description {
+        font-size: 0.82rem;
+        color: #475569;
+        margin: 8px 0;
+        line-height: 1.4;
+    }
+
+    .price {
+        font-size: 1.3rem;
+        color: #e94560;
+        font-weight: 800;
+        margin: 12px 0 8px 0;
+    }
+
+    .category-label {
+        display: inline-block;
+        font-size: 0.75rem;
+        background: #f0f4f8;
+        color: #475569;
+        padding: 4px 10px;
+        border-radius: 12px;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .products-grid {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .catalog-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+    }
+</style>
+
+<script>
+    function filterCategory(category) {
+        const sections = document.querySelectorAll('.category-section');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if (category === 'all') {
+            sections.forEach(section => section.style.display = 'block');
+        } else {
+            sections.forEach(section => {
+                if (section.getAttribute('data-category') === category) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        }
+    }
+</script>
+{% endblock %}

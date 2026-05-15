@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Estimate Bill{% endblock %}
+
+{% block content %}
+<div class="bill-wrapper">
+    <div class="bill-card">
+        <div class="bill-header">
+            <h1>ESTIMATE</h1>
+            <h2>{{ shop_name }}</h2>
+            {% if shop_address %}
+            <p>{{ shop_address }}</p>
+            {% endif %}
+            {% if gst_number %}
+            <p>GST: {{ gst_number }}</p>
+            {% endif %}
+            <p>Electrical & Hardware Shop</p>
+        </div>
+
+        <hr class="bill-divider">
+
+        <div class="bill-meta">
+            <span><strong>Bill Number:</strong> {{ bill_number }}</span>
+            <span><strong>Customer:</strong> {{ customer_name }}</span>
+            <span><strong>Discount:</strong> {{ discount_percent }}%</span>
+        </div>
+
+        <hr class="bill-divider">
+
+        <table class="bill-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in bill_items %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>Rs.{{ item.price }}</td>
+                    <td>{{ item.qty }}</td>
+                    <td>Rs.{{ item.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <hr class="bill-divider">
+
+        <div class="bill-totals">
+            <p>Subtotal: Rs.{{ total }}</p>
+            <p>Discount ({{ discount_percent }}%): - Rs.{{ discount_amount }}</p>
+            <p class="bill-total-final">Total: Rs.{{ final_amount }}</p>
+        </div>
+
+        <hr class="bill-divider">
+        <p class="bill-footer">🙏 Thank you for your business!</p>
+    </div>
+
+    <div class="action-box">
+        <div class="btn-group">
+            <button class="btn btn-print btn-glow" onclick="window.print()">🖨️ Print</button>
+            <a href="{{ url_for('download_bill', bill_number=bill_number) }}" class="btn btn-download btn-glow" download="{{ bill_number }}.pdf">⬇️ Download PDF</a>
+            <a href="{{ url_for('home') }}" class="btn btn-home btn-glow">🏠 Home</a>
+        </div>
+
+        <hr class="wa-divider">
+
+        <p class="wa-label">Share the estimate on WhatsApp</p>
+        <div class="wa-row">
+            <input type="tel" id="waNumber" class="wa-input" placeholder="Mobile Number (9876543210)" maxlength="10">
+            <button class="btn-wa" onclick="sendWhatsApp()">💬 WhatsApp</button>
+        </div>
+    </div>
+
+    <div class="slogan-box">
+        <div class="slogan-icon">🌟</div>
+        <p class="slogan-text">
+            "The owner decides the discount percentage.<br>
+            If the customer agrees, the sale can proceed.<br>
+            Thank you for doing business with us!"
+        </p>
+        <p class="slogan-sub">— Smart Billing System 🙏</p>
+    </div>
+</div>
+
+<script>
+    function sendWhatsApp() {
+        var number = document.getElementById("waNumber").value.trim();
+        if (number.length !== 10 || isNaN(number)) {
+            alert("Enter a valid 10 digit mobile number.");
+            return;
+        }
+
+        var shopName = "{{ shop_name }}";
+        var custName = "{{ customer_name }}";
+        var discount = "{{ discount_percent }}";
+        var total = "{{ total }}";
+        var discAmt = "{{ discount_amount }}";
+        var finalAmt = "{{ final_amount }}";
+        var items = "";
+        {% for item in bill_items %}
+            items += "• {{ item.name }} x {{ item.qty }} = Rs.{{ item.subtotal }}\n";
+        {% endfor %}
+
+        var message =
+            "⚡ ESTIMATE BILL ⚡\n" +
+            "Shop: " + shopName + "\n" +
+            "Customer: " + custName + "\n\n" +
+            "Products:\n" + items +
+            "Subtotal: Rs." + total + "\n" +
+            "Discount: Rs." + discAmt + "\n" +
+            "Total: Rs." + finalAmt + "\n" +
+            "Thank you!";
+
+        var url = "https://wa.me/91" + number + "?text=" + encodeURIComponent(message);
+        window.open(url, "_blank");
+    }
+</script>
+{% endblock %}
